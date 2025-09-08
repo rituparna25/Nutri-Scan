@@ -1,0 +1,5 @@
+# dotenv files
+.env
+.env.*
+!.env.example     # keep a sample file in repo
+!.env.schema
