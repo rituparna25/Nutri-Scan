@@ -30,3 +30,6 @@ async function start() {
   }
 }
 start();
+
+import foodRoutes from "./routes/food.route.js";
+app.use("/api/foods", foodRoutes);

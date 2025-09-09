@@ -287,3 +287,5 @@ const AuthForm = ({ mode, onSubmit, onModeChange, isLoading = false }) => {
 };
 
 export default AuthForm;
+
+
