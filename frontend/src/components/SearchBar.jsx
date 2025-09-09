@@ -1,16 +1,35 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext"; // make sure this path is correct
 
 const SearchBar = ({ onSearch }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const { user } = useAuth();
+  const isLoggedIn = !!user;
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
     if (searchTerm.trim()) {
       onSearch(searchTerm.trim());
     }
   };
 
+  const handleInputClick = () => {
+    if (!isLoggedIn) {
+      navigate("/login");
+    }
+  };
+
   const handleInputChange = (e) => {
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
     setSearchTerm(e.target.value);
   };
 
@@ -22,12 +41,16 @@ const SearchBar = ({ onSearch }) => {
             type="text"
             value={searchTerm}
             onChange={handleInputChange}
-            placeholder="Search for food products... (e.g., 'Coca Cola', 'Organic Milk', 'Whole Wheat Bread')"
-            className="w-full px-6 py-4 pr-16 text-lg border-2 border-gray-300 rounded-full focus:border-green-500 focus:ring-2 focus:ring-green-200 focus:outline-none transition duration-300 shadow-sm"
+            onClick={handleInputClick}
+            placeholder="Search for food products..."
+            className="w-full px-6 py-4 pr-16 text-lg border-2 border-gray-300 rounded-full 
+                       focus:border-green-500 focus:ring-2 focus:ring-green-200 focus:outline-none 
+                       transition duration-300 shadow-sm"
           />
           <button
             type="submit"
-            className="absolute right-2 bg-green-500 hover:bg-green-600 text-white p-3 rounded-full transition duration-300 focus:outline-none focus:ring-2 focus:ring-green-300"
+            className="absolute right-2 bg-green-500 hover:bg-green-600 text-white p-3 rounded-full 
+                       transition duration-300 focus:outline-none focus:ring-2 focus:ring-green-300"
           >
             <svg
               className="w-6 h-6"
@@ -45,31 +68,6 @@ const SearchBar = ({ onSearch }) => {
           </button>
         </div>
       </form>
-
-      {/* Search suggestions or recent searches could go here */}
-      <div className="mt-4 text-center">
-        <p className="text-white text-sm">
-          Popular searches:
-          <button
-            onClick={() => onSearch("Coca Cola")}
-            className="text-green-100 hover:text-white mx-2 underline font-medium"
-          >
-            Coca Cola
-          </button>
-          <button
-            onClick={() => onSearch("Organic Milk")}
-            className="text-green-100 hover:text-white mx-2 underline font-medium"
-          >
-            Organic Milk
-          </button>
-          <button
-            onClick={() => onSearch("Whole Wheat Bread")}
-            className="text-green-100 hover:text-white mx-2 underline font-medium"
-          >
-            Whole Wheat Bread
-          </button>
-        </p>
-      </div>
     </div>
   );
 };

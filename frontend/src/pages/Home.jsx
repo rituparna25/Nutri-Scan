@@ -512,7 +512,6 @@ const Home = ({ currentUser }) => {
             
             {/* The SearchBar component is now rendered unconditionally */}
             <SearchBar onSearch={handleSearch} />
-            
           </div>
         </div>
       </div>
